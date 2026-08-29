@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Risk Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <div>
+                <p class="eyebrow">BANKSIM FRAUD DETECTION</p>
+                <h1>AI Risk Manager</h1>
+                <p class="subtitle">Assess a transaction using the trained Random Forest risk model.</p>
+            </div>
+            <span id="apiStatus" class="status offline">API checking...</span>
+        </header>
+
+        <section class="grid">
+            <form id="riskForm" class="card form-card">
+                <h2>Transaction Details</h2>
+
+                <label>
+                    Transaction Step
+                    <input id="step" type="number" min="0" value="160" required>
+                </label>
+
+                <label>
+                    Amount
+                    <input id="amount" type="number" min="0" step="0.01" value="100.00" required>
+                </label>
+
+                <label>
+                    Age Group
+                    <select id="age" required>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3" selected>3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </label>
+
+                <label>
+                    Gender
+                    <select id="gender" required>
+                        <option value="M" selected>M</option>
+                        <option value="F">F</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </label>
+
+                <label>
+                    Transaction Category
+                    <select id="category" required>
+                        <option value="es_barsandrestaurants">Bars & Restaurants</option>
+                        <option value="es_contents">Contents</option>
+                        <option value="es_fashion">Fashion</option>
+                        <option value="es_food">Food</option>
+                        <option value="es_health">Health</option>
+                        <option value="es_home">Home</option>
+                        <option value="es_hotelservices">Hotel Services</option>
+                        <option value="es_hyper">Hyper</option>
+                        <option value="es_leisure">Leisure</option>
+                        <option value="es_otherservices">Other Services</option>
+                        <option value="es_sportsandtoys">Sports & Toys</option>
+                        <option value="es_tech">Tech</option>
+                        <option value="es_transportation" selected>Transportation</option>
+                        <option value="es_travel">Travel</option>
+                        <option value="es_wellnessandbeauty">Wellness & Beauty</option>
+                    </select>
+                </label>
+
+                <button type="submit" id="predictBtn">Assess Transaction</button>
+                <p id="error" class="error"></p>
+            </form>
+
+            <section class="card result-card">
+                <h2>Risk Assessment</h2>
+
+                <div id="emptyState" class="empty">
+                    <div class="shield">✓</div>
+                    <p>Enter transaction details and click <strong>Assess Transaction</strong>.</p>
+                </div>
+
+                <div id="result" class="result hidden">
+                    <div id="decisionBadge" class="decision">ALLOW</div>
+
+                    <div class="score">
+                        <span id="riskScore">0.00</span>
+                        <small>/ 100</small>
+                    </div>
+
+                    <p id="riskLevel" class="risk-level">LOW RISK</p>
+
+                    <div class="probability-row">
+                        <span>Fraud probability</span>
+                        <strong id="fraudProbability">0.00%</strong>
+                    </div>
+
+                    <div class="meter">
+                        <div id="meterFill"></div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="low"></i> Allow &lt; 5%</span>
+                        <span><i class="medium"></i> 2FA 5–10%</span>
+                        <span><i class="high"></i> Block ≥ 10%</span>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <footer>AI Risk Manager • FastAPI + Random Forest • BankSim</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

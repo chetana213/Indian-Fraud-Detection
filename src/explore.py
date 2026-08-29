@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
-from preprocess import load_and_clean_data
+from src.preprocess_banksim import load_and_clean_data
 
 def run_eda():
     df = load_and_clean_data()
