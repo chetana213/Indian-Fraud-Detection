@@ -1,6 +1,3 @@
-Absolutely. Below is the **complete `README.md` content in one single code block**, so you can copy it directly into your repository without the Mermaid sections getting scattered.
-
-````markdown
 # AI Risk Manager — BankSim Fraud Detection
 
 An end-to-end fraud detection and transaction risk assessment system built using the **BankSim synthetic transaction dataset**.
